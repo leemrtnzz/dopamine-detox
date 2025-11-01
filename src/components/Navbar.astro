@@ -1,0 +1,51 @@
+<nav class="sticky top-0 bg-purple-900/60 backdrop-blur-sm text-white">
+   <div class="px-4 py-4">
+        <div class="hidden md:flex items-center w-full">
+        <div id="brand" class="ml-10 flex">
+        <h1 class="text-lg font-bold">Dopamine Tracker</h1>
+        <img src="https://static.thenounproject.com/png/2402371-200.png" alt="" width="20" height="20" class="ml-2 invert"/>
+    </div>
+    <div class="flex ml-auto mr-10">
+        <ul class="flex space-x-8">
+            <li>
+                <a href="/" class="hover:text-gray-300">Home</a>
+            </li>
+            <li>
+                <a href="/about" class="hover:text-gray-300">About</a>
+            </li>
+            <li>
+                <a href="/contact" class="hover:text-gray-300">Contact</a>
+            </li>
+        </ul>
+    </div>
+        </div>
+        <div class="md:hidden flex items-center justify-between w-full px-4 py-2">
+        <h1 class="text-lg font-bold text-center flex-1">Dopamine Tracker</h1>
+
+        <button id="nav-toggle" aria-expanded="false" type="button" class="ml-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+        </button>
+</div>
+        <!-- Mobile menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden fixed mt-3 -z-10 left-0 w-full bg-purple-950 transition-all duration-300 ease-in-out">
+            <ul class="space-y-2 p-5">
+                <li><a href="/" class="block hover:text-gray-300">Home</a></li>
+                <li><a href="/about" class="block hover:text-gray-300">About</a></li>
+                <li><a href="/contact" class="block hover:text-gray-300">Contact</a></li>
+            </ul>
+        </div>
+
+        <script>
+           const buttonNav = document.getElementById('nav-toggle');
+           buttonNav?.addEventListener('click', () => {
+               const mobileMenu = document.getElementById('mobile-menu');
+               const isExpanded = buttonNav.getAttribute('aria-expanded') === 'true';
+               buttonNav.setAttribute('aria-expanded', String(!isExpanded));
+               if (mobileMenu) {
+                   mobileMenu.classList.toggle('hidden');
+               }
+           });
+        </script>
+   </div>
+</nav>
